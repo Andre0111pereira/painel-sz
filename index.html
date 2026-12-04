@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel de Produção — Consulta</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#152033;--mut:#647089;--ln:#dde3ec;--hd:#0f1f3d;--acc:#0058c8;
+  --l1:#2f6fd6;--l2:#7c3aed;--lab:#d97706;--log:#0f9d8a;--ok:#1f9d55;--late:#d1242f;--zebra:#f8fafc}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#121b2e;--tx:#e6ecf7;--mut:#93a0b8;--ln:#24324d;--hd:#060d1a;--zebra:#0f1728}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+header{background:var(--hd);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:19px;font-weight:700}
+header .st{font-size:13px;color:#aebbd4;margin-left:auto}
+header .mon{font-size:13px;color:#aebbd4;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+header .mon a{color:#fff;text-decoration:none;background:#1d3a6e;padding:4px 10px;border-radius:999px;font-weight:600}
+header .mon a:hover{background:#0058c8}
+header .xls{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:8px;border:0;background:#1f9d55;color:#fff;cursor:pointer}
+header .xls:disabled{opacity:.6;cursor:wait}
+header .st.velho{color:#ffb4b4;font-weight:700}
+nav{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
+nav button{font:inherit;font-weight:700;padding:9px 16px;border-radius:10px 10px 0 0;border:1px solid var(--ln);border-bottom:0;background:transparent;color:var(--mut);cursor:pointer}
+nav button.on{background:var(--card);color:var(--acc)}
+main{background:var(--card);margin:0 16px 24px;border:1px solid var(--ln);border-radius:0 10px 10px 10px;padding:14px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.barra input{flex:1;min-width:200px;font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+.resumo{font-size:14px;color:var(--mut)}
+.resumo b{color:var(--tx)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);padding:8px;border-bottom:2px solid var(--ln);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+td.nw{white-space:nowrap}
+.cli{font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.late{color:var(--late);font-weight:700}
+.em{color:var(--ok);font-weight:700}
+tfoot td{font-weight:800;border-top:2px solid var(--ln);border-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.lin{border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.lin h2{margin:0;padding:10px 12px;font-size:16px;color:#fff;display:flex;justify-content:space-between;gap:8px}
+.lin h2 small{font-weight:400;opacity:.9}
+.lin table{font-size:13px}
+.vazio{padding:14px;color:var(--mut)}
+/* quadro */
+.qctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qctl button,.qctl select{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);cursor:pointer}
+.leg{font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
+.qwrap{overflow-x:auto;border:1px solid var(--ln);border-radius:10px}
+.qblk{min-width:max-content;margin-bottom:12px}
+.qrow{display:flex;border-bottom:1px solid var(--ln);min-height:40px}
+.qlab{width:240px;flex:none;padding:5px 10px;display:flex;align-items:center;gap:8px;background:var(--zebra);border-right:2px solid var(--ln);position:sticky;left:0;z-index:2}
+.qlab .qn{font-weight:700;font-size:14px;line-height:1.15}
+.qlab .qn small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.qlab b{margin-left:auto;font-size:16px}
+.qhead{background:var(--hd);color:#fff;min-height:42px}
+.qhead .qlab{background:var(--hd);color:#fff}
+.qd{text-align:center;font-weight:800;padding:4px 0;border-left:1px solid #2b364d;font-size:14px}
+.qd small{display:block;font-weight:400;opacity:.8;font-size:11px}
+.qd.hoje{background:#b6860a}
+.qtr{position:relative}
+.qb{position:absolute;top:6px;height:28px;border-radius:7px;background:#2f6fd6;color:#fff;font-size:12px;font-weight:700;line-height:28px;padding:0 8px;white-space:nowrap;overflow:hidden}
+.qb.em{background:var(--ok)}.qb.late{background:var(--late)}
+.qfora{position:absolute;left:8px;top:11px;font-size:11px;color:var(--mut)}
+.qtot{background:#111;color:#fff;min-height:32px;align-items:center;font-weight:800}
+.qtot .qlab{background:#111;color:#fff}
+.qtot .qtr div{color:#ffd866;font-size:15px;text-align:center}
+.erro{padding:20px;color:var(--late);font-weight:700}
+/* avisos */
+.badge:empty{display:none}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--late);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:10px;max-width:min(440px,calc(100vw - 32px))}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:entra .35s ease-out;cursor:pointer}
+.toast.novo{background:#0058c8}.toast.pronto{background:#1f9d55}
+.toast .ic{font-size:28px;line-height:1}
+.toast b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.toast .cl{font-size:17px;font-weight:800;line-height:1.2;margin:2px 0}
+.toast .dt{font-size:13px;opacity:.95}
+.toast .x{margin-left:auto;opacity:.8;font-size:18px}
+@keyframes entra{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.av{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.av .ic{font-size:22px}
+.av .h{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;width:92px;flex:none}
+.av .tg{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;flex:none}
+.av.novo .tg{background:#0058c8}.av.pronto .tg{background:#1f9d55}
+.av.nao-lido{background:var(--zebra)}
+@media (max-width:600px){header h1{font-size:17px}header .st{margin-left:0;width:100%}nav,main{margin-left:0;margin-right:0}main{border-radius:0;border-left:0;border-right:0;padding:10px}nav{padding:8px 8px 0}.qlab{width:150px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Painel de Produção · consulta</h1><span class="mon">📺 Monitores: <a href="monitor.html?monitor=1" target="_blank">Linha 1</a><a href="monitor.html?monitor=2" target="_blank">Linha 2</a><a href="linhas.html" target="_blank">Linhas 1 e 2</a></span><button id="xls" class="xls">⬇ Baixar Excel</button><span class="st" id="st">carregando…</span></header>
+<nav id="abas">
+  <button data-a="todos" class="on">Todos os pedidos</button>
+  <button data-a="linhas">Por linha</button>
+  <button data-a="quadro">Quadro</button>
+  <button data-a="avisos">🔔 Avisos <span id="nav" class="badge"></span></button>
+</nav>
+<div id="toasts"></div>
+<main id="conteudo"><div class="vazio">Carregando…</div></main>
+<script>
+const LINHAS=[['Linha 1','Linha 1','--l1'],['Linha 2','Linha 2','--l2'],['Laboratório','Laboratório / Devolução','--lab'],['Logística','Expedição','--log']];
+const NOME_LINHA={'Linha 1':'Linha 1','Linha 2':'Linha 2','Laboratório':'Laboratório','Logística':'Expedição'};
+const COR_LINHA=Object.fromEntries(LINHAS.map(l=>[l[0],l[2]]));
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],SEM=['dom','seg','ter','qua','qui','sex','sáb'];
+let D=null,aba='todos',busca='',Q={ini:'',n:7};
+try{aba=localStorage.getItem('aba')||'todos'}catch(e){}
+
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const modelo=m=>{m=String(m||'');const i=m.indexOf(' - ');return i>=0?m.slice(i+3):m};
+const agoraSP=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,16);
+const fdt=t=>t?`${SEM[new Date(t.slice(0,10)+'T12:00Z').getUTCDay()]} ${t.slice(8,10)}/${t.slice(5,7)} ${t.slice(11,16)}`:'—';
+const addDay=(d,n)=>{const x=new Date(d+'T12:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const num=n=>Number(n||0).toLocaleString('pt-BR');
+function situacao(p){const a=agoraSP();if(!p.previsao)return'';if(p.previsao.slice(0,16)<a)return'late';if(p.inicio&&p.inicio.slice(0,16)<=a)return'em';return''}
+function pill(l){return l?`<span class="pill" style="background:var(${COR_LINHA[l]||'--mut'})">${esc(NOME_LINHA[l]||l)}</span>`:'<span class="resumo">—</span>'}
+function termino(p){const s=situacao(p);return `<span class="${s}">${fdt(p.previsao)}${s==='late'?' · atrasado':s==='em'?' · em produção':''}</span>`}
+
+function filtrar(l){if(!busca)return l;const b=busca.toLowerCase();return l.filter(p=>[p.data,p.pedido,p.cliente,p.qtd,modelo(p.modelo),p.operadora,p.descricao,NOME_LINHA[p.linha]].join(' ').toLowerCase().includes(b))}
+
+function vTodos(){
+  const l=filtrar(D.pedidos),tot=l.reduce((s,p)=>s+(+p.qtd||0),0);
+  return `<div class="barra"><input id="bq" type="search" placeholder="🔎 Pesquisar: cliente, nº do pedido, modelo, linha…" value="${esc(busca)}"><span class="resumo"><b>${l.length}</b> pedido(s) · <b>${num(tot)}</b> peças</span></div>
+  <div class="tw"><table><thead><tr><th>Data</th><th>Nº Pedido</th><th>Cliente</th><th>Qtd</th><th>Modelo</th><th>Operadora</th><th>Descrição</th><th>Produção</th><th>Término (data e hora)</th></tr></thead><tbody>
+  ${l.map(p=>`<tr><td class="nw">${esc(p.data)}</td><td class="nw">${esc(p.pedido)}</td><td class="cli">${esc(p.cliente)}</td><td class="n">${num(p.qtd)}</td><td>${esc(modelo(p.modelo))}</td><td>${esc(p.operadora)}</td><td>${esc(p.descricao)}</td><td>${pill(p.linha)}</td><td class="nw">${termino(p)}</td></tr>`).join('')||'<tr><td colspan="9" class="vazio">Nenhum pedido.</td></tr>'}
+  </tbody><tfoot><tr><td colspan="3">TOTAL — ${l.length} pedido(s)</td><td class="n">${num(tot)}</td><td colspan="5"></td></tr></tfoot></table></div>`}
+
+function vLinhas(){
+  const l=filtrar(D.pedidos);
+  const bloco=([st,nome,cor])=>{const ps=l.filter(p=>p.linha===st).sort((a,b)=>(a.inicio||a.previsao||'').localeCompare(b.inicio||b.previsao||''));
+    if(!ps.length&&st==='Logística')return'';
+    const tot=ps.reduce((s,p)=>s+(+p.qtd||0),0);
+    return `<section class="lin"><h2 style="background:var(${cor})"><span>${nome}</span><small>${ps.length} pedido(s) · ${num(tot)} peças</small></h2>
+    ${ps.length?`<div class="tw"><table><thead><tr><th>Cliente</th><th>Pedido</th><th>Qtd</th><th>Modelo</th><th>Início</th><th>Término</th></tr></thead><tbody>
+    ${ps.map(p=>`<tr><td class="cli">${esc(p.cliente)}</td><td class="nw">${esc(p.pedido)}</td><td class="n">${num(p.qtd)}</td><td>${esc(modelo(p.modelo))}</td><td class="nw">${fdt(p.inicio)}</td><td class="nw">${termino(p)}</td></tr>`).join('')}
+    </tbody></table></div>`:'<div class="vazio">Nenhum pedido nesta linha.</div>'}</section>`};
+  const sem=l.filter(p=>!p.linha||!COR_LINHA[p.linha]);
+  return `<div class="barra"><input id="bq" type="search" placeholder="🔎 Pesquisar…" value="${esc(busca)}"></div><div class="grid">${LINHAS.map(bloco).join('')}
+  ${sem.length?`<section class="lin"><h2 style="background:var(--mut)"><span>Sem linha definida</span><small>${sem.length}</small></h2><div class="tw"><table><tbody>${sem.map(p=>`<tr><td class="cli">${esc(p.cliente)}</td><td>${esc(p.pedido)}</td><td class="n">${num(p.qtd)}</td></tr>`).join('')}</tbody></table></div></section>`:''}</div>`}
+
+/* ---- Quadro: barras de início → término nos dias úteis de cada linha ---- */
+const cfg=st=>(D.setores||{})[st]||{ini:'08:00',fim:'18:00',dias:'1 2 3 4 5'};
+const mins=h=>{const[a,b]=String(h||'0:0').split(':');return +a*60+(+b||0)};
+const util=(st,d)=>{const c=cfg(st),w=new Date(d+'T12:00Z').getUTCDay();const ds=Array.isArray(c.dias)?c.dias.map(String):String(c.dias||'1 2 3 4 5').split(/[\s,]+/);return ds.includes(String(w))&&!(D.feriados||[]).includes(d)};
+function qDias(){const out=[];let d=Q.ini,g=0;while(out.length<Q.n&&g++<120){if(LINHAS.some(([st])=>util(st,d)))out.push(d);d=addDay(d,1)}return out}
+function qx(st,t,dias){const d=t.slice(0,10),i=dias.indexOf(d);if(i<0)return d<dias[0]?0:dias.length;const c=cfg(st),a=mins(c.ini),b=mins(c.fim),m=mins(t.slice(11,16));return i+Math.max(0,Math.min(1,(m-a)/Math.max(1,b-a)))}
+const qh=t=>t.slice(11,13)+'h'+(t.slice(14,16)!=='00'?t.slice(14,16):'');
+const qNome=s=>String(s||'').replace(/\b(LTDA|S\/A|S\.A\.?|EIRELI|ME|EPP)\b\.?/gi,'').replace(/[()]/g,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,3).join(' ');
+function vQuadro(){
+  const hoje=agoraSP().slice(0,10);if(!Q.ini)Q.ini=hoje;
+  const dias=qDias(),cw=window.innerWidth<600?90:120,W=dias.length*cw;let geral=0;
+  const cab=`<div class="qtr" style="width:${W}px;display:flex">${dias.map(d=>`<div class="qd${d===hoje?' hoje':''}" style="width:${cw}px">${d.slice(8,10)}/${MES[+d.slice(5,7)-1]}<small>${SEM[new Date(d+'T12:00Z').getUTCDay()]}</small></div>`).join('')}</div>`;
+  const grade=`background-image:repeating-linear-gradient(90deg,transparent 0,transparent ${cw-1}px,var(--ln) ${cw-1}px,var(--ln) ${cw}px)`;
+  const bloco=([st,nome])=>{const l=D.pedidos.filter(p=>p.linha===st&&p.previsao).map(p=>p.inicio?p:Object.assign({},p,{inicio:p.previsao})).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+    if(!l.length&&st==='Logística')return'';
+    const sai=dias.map(d=>l.filter(x=>x.previsao.slice(0,10)===d).reduce((s,x)=>s+(+x.qtd||0),0));geral+=l.reduce((s,x)=>s+(+x.qtd||0),0);
+    const rows=l.map(p=>{const s=situacao(p),a=qx(st,p.inicio,dias),b=qx(st,p.previsao,dias);
+      const bar=(b>0&&a<dias.length&&b>=a)?`<div class="qb ${s}" style="left:${a*cw}px;width:${Math.max(10,(b-a)*cw-2)}px" title="${esc(p.cliente)}\n${esc(modelo(p.modelo))} · ${p.qtd} un\n${fdt(p.inicio)} → ${fdt(p.previsao)}">${(b-a)*cw>90?qh(p.inicio)+'–'+qh(p.previsao)+' · ':''}${p.qtd}</div>`:`<div class="qfora">fora destes dias (${fdt(p.inicio)} → ${fdt(p.previsao)})</div>`;
+      return `<div class="qrow"><div class="qlab" title="${esc(p.cliente)}"><span class="qn">${esc(qNome(p.cliente))}${s==='em'?' ▶':''}<small>${esc(String(p.pedido||'').slice(0,4))} · ${esc(modelo(p.modelo).slice(0,22))}</small></span><b>${p.qtd}</b></div><div class="qtr" style="width:${W}px;${grade}">${bar}</div></div>`}).join('')||'<div class="qrow"><div class="qlab" style="color:var(--mut)">Nenhum pedido</div></div>';
+    return `<div class="qblk"><div class="qrow qhead"><div class="qlab"><b style="margin:0">${nome}</b><span style="margin-left:auto;color:#aab4c5;font-weight:400;font-size:13px">${l.length} pedido(s)</span></div>${cab}</div>${rows}<div class="qrow qtot"><div class="qlab"><span>TOTAL</span><b>${num(l.reduce((s,x)=>s+(+x.qtd||0),0))}</b></div><div class="qtr" style="width:${W}px;display:flex">${sai.map(v=>`<div style="width:${cw}px">${v||''}</div>`).join('')}</div></div></div>`};
+  const blocos=LINHAS.map(bloco).join('');
+  return `<div class="qctl"><button id="qa">◀</button><button id="qh">Hoje</button><button id="qp">▶</button><select id="qn">${[5,7,10,14].map(n=>`<option value="${n}"${n===Q.n?' selected':''}>${n} dias</option>`).join('')}</select>
+  <span class="leg"><i style="background:var(--ok)"></i>em produção<i style="background:#2f6fd6"></i>programado<i style="background:var(--late)"></i>passou do término · números amarelos = peças que saem no dia</span></div>
+  <div class="qwrap">${blocos}</div><p class="resumo" style="font-size:16px">TOTAL GERAL: <b>${num(geral)}</b> peças</p>`}
+
+/* ---- Avisos: pedido novo (entrou na lista) e pedido pronto (finalizado) ---- */
+const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lidoAte=lsG('lidoAte','');           // até onde a pessoa já viu os avisos (na aba Avisos)
+let mostradoAte=lsG('mostradoAte','');   // até onde já apareceu aviso na tela
+function eventos(){if(!D)return[];return[...(D.novos||[]).map(e=>Object.assign({tipo:'novo'},e)),...(D.prontos||[]).map(e=>Object.assign({tipo:'pronto'},e))].sort((a,b)=>b.ts.localeCompare(a.ts))}
+const idEv=e=>e.ts+'|'+e.tipo+'|'+e.pedido;
+function textoEv(e){const lin=NOME_LINHA[e.linha]||e.linha||'';return{tit:e.tipo==='novo'?'Pedido novo':'Pedido pronto',ic:e.tipo==='novo'?'🆕':'✅',
+  cl:e.cliente||('Pedido '+e.pedido),dt:[`${num(e.qtd)} pç`,modelo(e.modelo),lin,'nº '+String(e.pedido||'').slice(0,4)].filter(Boolean).join(' · ')}}
+function bip(tipo){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=bip.c||(bip.c=new C()),t=c.currentTime;
+  (tipo==='novo'?[660,880]:[880,660,990]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.18);g.gain.exponentialRampToValueAtTime(.25,t+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.18+.16);o.connect(g).connect(c.destination);o.start(t+i*.18);o.stop(t+i*.18+.17)})}catch(e){}}
+function toast(e){const x=textoEv(e),el=document.createElement('div');el.className='toast '+e.tipo;
+  el.innerHTML=`<span class="ic">${x.ic}</span><div><b>${x.tit} · ${e.ts.slice(11,16)}</b><div class="cl">${esc(x.cl)}</div><div class="dt">${esc(x.dt)}</div></div><span class="x">✕</span>`;
+  el.onclick=()=>el.remove();document.getElementById('toasts').prepend(el);setTimeout(()=>el.remove(),60*1000)}
+function checarAvisos(){
+  const ev=eventos();if(!ev.length&&!mostradoAte){mostradoAte=D.gerado_iso.slice(0,16);lsS('mostradoAte',mostradoAte)}
+  if(!mostradoAte){mostradoAte=ev.length?ev[0].ts:'';lsS('mostradoAte',mostradoAte)}  // 1ª visita: não dispara os antigos
+  if(!lidoAte){lidoAte=mostradoAte;lsS('lidoAte',lidoAte)}
+  const novos=ev.filter(e=>e.ts>mostradoAte).reverse();
+  novos.slice(-6).forEach(toast);if(novos.length){bip(novos[novos.length-1].tipo);mostradoAte=ev[0].ts;lsS('mostradoAte',mostradoAte)}
+  const n=ev.filter(e=>e.ts>lidoAte).length;document.getElementById('nav').textContent=n?String(n):'';
+  document.title=(n?`(${n}) `:'')+'Painel de Produção — Consulta'}
+function vAvisos(){const ev=eventos();
+  const h=ev.map(e=>{const x=textoEv(e),hj=e.ts.slice(0,10)===agoraSP().slice(0,10);
+    return `<div class="av ${e.tipo}${e.ts>lidoAte?' nao-lido':''}"><span class="ic">${x.ic}</span><span class="h">${hj?'hoje':e.ts.slice(8,10)+'/'+e.ts.slice(5,7)} ${e.ts.slice(11,16)}</span><span class="tg">${x.tit}</span><div><div class="cli">${esc(x.cl)}</div><div class="resumo">${esc(x.dt)}</div></div></div>`}).join('');
+  if(ev.length){lidoAte=ev[0].ts;lsS('lidoAte',lidoAte);setTimeout(()=>{document.getElementById('nav').textContent='';document.title='Painel de Produção — Consulta'},0)}
+  return `<p class="resumo" style="margin-top:0">Pedidos que <b>entraram</b> e que <b>ficaram prontos</b> nos últimos 2 dias. Com a página aberta, cada aviso novo aparece no canto da tela com um bipe.</p>${h||'<div class="vazio">Nenhum aviso nos últimos 2 dias.</div>'}`}
+
+function render(){
+  document.querySelectorAll('#abas button').forEach(b=>b.classList.toggle('on',b.dataset.a===aba));
+  if(!D)return;
+  const el=document.getElementById('conteudo');
+  const bq=document.getElementById('bq'),foco=bq&&document.activeElement===bq,pos=bq?bq.selectionStart:0;
+  el.innerHTML=aba==='linhas'?vLinhas():aba==='quadro'?vQuadro():aba==='avisos'?vAvisos():vTodos();
+  const nb=document.getElementById('bq');
+  if(nb){nb.oninput=e=>{busca=e.target.value;render()};if(foco){nb.focus();try{nb.setSelectionRange(pos,pos)}catch(e){}}}
+  if(aba==='quadro'){const h=agoraSP().slice(0,10);
+    document.getElementById('qa').onclick=()=>{Q.ini=addDay(Q.ini,-Q.n);render()};
+    document.getElementById('qp').onclick=()=>{Q.ini=addDay(Q.ini,Q.n);render()};
+    document.getElementById('qh').onclick=()=>{Q.ini=h;render()};
+    document.getElementById('qn').onchange=e=>{Q.n=+e.target.value;render()}}
+}
+function status(){if(!D)return;const st=document.getElementById('st'),idade=(Date.now()-Date.parse(D.gerado_iso))/60000;
+  st.textContent=`Atualizado em ${D.gerado}`+(idade>45?' · ⚠ sem atualização há mais de 45 min':'');st.classList.toggle('velho',idade>45)}
+async function carregar(){
+  try{const r=await fetch('dados.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const nd=await r.json();
+    if(nd.ver){if(!window.__ver0)window.__ver0=nd.ver;else if(nd.ver!==window.__ver0){location.reload();return}}  /* página nova publicada: recarrega sozinha */
+    D=nd;checarAvisos();render();status()}
+  catch(e){if(!D)document.getElementById('conteudo').innerHTML='<div class="erro">Não consegui carregar os dados. Tente recarregar a página.</div>'}}
+/* ---- Baixar Excel: a mesma planilha do botão "Baixar Excel" do painel (sem as abas de faturamento) ---- */
+function carregaExcelJS(){return window.ExcelJS?Promise.resolve():new Promise((ok,erro)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=ok;s.onerror=()=>erro(new Error('não consegui carregar o gerador de Excel'));document.head.appendChild(s)})}
+const brd=v=>{if(!v)return '';const[a,t]=v.split('T');return a.split('-').reverse().join('/')+(t?' '+t:'')};
+async function gerarExcelPedidos(){
+  await carregaExcelJS();
+  const OPC=['Linha 1','Linha 2','Laboratório'],ORDEM=['Venda','Assistência','Estoque','Teste','Troca','Upgrade'];
+  const dados=D.pedidos.map(d=>Object.assign({},d,{qtd:+d.qtd||0,modelo:d.modelo||'',negocio:d.negocio||'Sem tipo',
+    _a:d.inicio&&d.previsao?Date.parse((d.inicio||d.previsao).slice(0,16)+'Z'):null,_b:d.previsao?Date.parse(d.previsao.slice(0,16)+'Z'):null}));
+  dados.forEach(d=>{if(d._a==null&&d._b!=null)d._a=d._b-36e5;if(!d._b)d._a=null});
+  const mesTxt=agoraSP().slice(0,7);
+  const sum=f=>dados.filter(f).reduce((a,d)=>a+d.qtd,0),cnt=f=>dados.filter(f).length;
+  const tot=[['Total a produzir',()=>true,'1F3A5F'],['Pendente (sem linha)',d=>!d.linha,'C0392B'],['Em produção (com linha)',d=>d.linha,'2E7D32']].concat(OPC.map((o,k)=>[o,d=>d.linha===o,['2E7D32','B7791F','6B46C1'][k]]));
+  const COR={'Linha 1':'D5F0DA','Linha 2':'FCEFC7','Laboratório':'E4DAF7'};
+  const bd={style:'thin',color:{argb:'FF9AA5B1'}},borda={top:bd,left:bd,bottom:bd,right:bd};
+  const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c}});
+  const wb=new ExcelJS.Workbook();
+  const resumo=(ws,r0)=>{
+    ws.getRow(r0).values=['RESUMO','Qtd de iscas','Pedidos'];
+    [1,2,3].forEach(c=>{const x=ws.getRow(r0).getCell(c);x.fill=fill('1F3A5F');x.font={bold:true,color:{argb:'FFFFFFFF'},size:12};x.alignment={horizontal:'center',vertical:'middle'};x.border=borda});
+    tot.forEach(([t,f,cor],k)=>{const r=ws.getRow(r0+1+k);r.values=[t,sum(f),cnt(f)];
+      [1,2,3].forEach(c=>{const x=r.getCell(c);x.border=borda;x.font={bold:true,size:12,color:{argb:c===1?'FFFFFFFF':'FF1D2330'}};x.fill=fill(c===1?cor:'F3F5F8');x.alignment={horizontal:c===1?'left':'center',vertical:'middle'}});});
+  };
+  const ws=wb.addWorksheet('Pedidos');
+  ws.columns=[{width:26},{width:24},{width:46},{width:12},{width:32},{width:13},{width:15},{width:15},{width:22},{width:40}];
+  ws.mergeCells('A1:J1');const t=ws.getCell('A1');t.value='PAINEL DE PRODUÇÃO — Pedidos pendentes '+mesTxt.split('-').reverse().join('/');
+  t.font={bold:true,size:16,color:{argb:'FFFFFFFF'}};t.fill=fill('1F3A5F');t.alignment={horizontal:'center',vertical:'middle'};ws.getRow(1).height=30;
+  resumo(ws,2);
+  const h=ws.getRow(10);h.values=['Data','Nº Pedido','Cliente','Quantidade','Modelo','Operadora','Descrição','Produção','Término (data e hora)','Observação'];h.height=34;
+  h.eachCell(x=>{x.fill=fill('2B5C9E');x.font={bold:true,color:{argb:'FFFFFFFF'},size:12};x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.border=borda});
+  dados.forEach((d,k)=>{const r=ws.getRow(11+k);r.values=[d.data,d.pedido,d.cliente,d.qtd,d.modelo,d.operadora,d.descricao,d.linha,brd(d.previsao),d.nota||''];
+    r.eachCell({includeEmpty:true},(x,c)=>{if(c>10)return;x.border=borda;x.alignment={vertical:'middle',wrapText:c===3||c===5||c===10,horizontal:[1,4,6,7,8,9].includes(c)?'center':'left'};x.font={size:11};if(k%2)x.fill=fill('F3F6FA')});
+    r.getCell(4).font={bold:true,size:11};
+    if(COR[d.linha]){const x=r.getCell(8);x.fill=fill(COR[d.linha]);x.font={bold:true,size:11}}});
+  {const rt=ws.getRow(11+dados.length);rt.getCell(3).value='TOTAL (soma automática)';rt.getCell(4).value={formula:`SUBTOTAL(109,D11:D${10+dados.length})`,result:dados.reduce((a,d)=>a+d.qtd,0)};[3,4].forEach(c=>{const x=rt.getCell(c);x.font={bold:true,size:13};x.fill=fill('E8EDF3');x.border=borda;x.alignment={horizontal:c===3?'right':'center'}})}
+  ws.autoFilter={from:{row:10,column:1},to:{row:10+dados.length,column:10}};
+  ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
+  const wt=wb.addWorksheet('Totais');wt.columns=[{width:30},{width:16},{width:12}];resumo(wt,1);
+  const wn=wb.addWorksheet('Por tipo de negócio');wn.columns=[{width:26},{width:24},{width:46},{width:12},{width:32},{width:15},{width:15},{width:50}];
+  const CN={Venda:'2B5C9E','Assistência':'B7791F',Estoque:'2E7D32',Teste:'6B46C1',Troca:'C0392B',Upgrade:'0E7490'};let rr=1;
+  [...new Set(dados.map(d=>d.negocio))].sort((a,b)=>(ORDEM.indexOf(a)+1||99)-(ORDEM.indexOf(b)+1||99)).forEach(tp=>{
+    const l=dados.filter(d=>d.negocio===tp);wn.mergeCells(rr,1,rr,8);const c=wn.getCell(rr,1);
+    c.value=tp.toUpperCase()+'  —  '+l.reduce((a,d)=>a+d.qtd,0)+' unidades · '+new Set(l.map(d=>d.pedido)).size+' pedido(s)';
+    c.font={bold:true,size:14,color:{argb:'FFFFFFFF'}};c.fill=fill(CN[tp]||'555555');c.alignment={vertical:'middle'};wn.getRow(rr).height=26;rr++;
+    const hr=wn.getRow(rr++);hr.values=['Data','Nº Pedido','Cliente','Quantidade','Modelo','Descrição','Produção','Observação'];
+    hr.eachCell(x=>{x.fill=fill('E8EDF3');x.font={bold:true,size:12};x.border=borda;x.alignment={horizontal:'center',vertical:'middle'}});
+    l.forEach(d=>{const r=wn.getRow(rr++);r.values=[d.data,d.pedido,d.cliente,d.qtd,d.modelo,d.descricao,d.linha,d.obs||''];
+      r.eachCell({includeEmpty:true},(x,k)=>{if(k>8)return;x.border=borda;x.font={size:11};x.alignment={vertical:'top',wrapText:[3,5,8].includes(k),horizontal:[1,4,6,7].includes(k)?'center':'left'}});
+      if(COR[d.linha]){r.getCell(7).fill=fill(COR[d.linha])}});
+    rr++;});
+  const wm=wb.addWorksheet('Por modelo e cor');wm.columns=[{width:44},{width:24},{width:46},{width:12},{width:15},{width:15},{width:16},{width:15}];
+  const base=d=>d.modelo.trim()||'Sem modelo';
+  const gm={};dados.forEach(d=>(gm[base(d)]=gm[base(d)]||[]).push(d));
+  const nomes=Object.keys(gm).sort((a,b)=>gm[b].reduce((x,d)=>x+d.qtd,0)-gm[a].reduce((x,d)=>x+d.qtd,0));
+  const PAL=['2B5C9E','2E7D32','B7791F','6B46C1','C0392B','0E7490','8E4A00','4A5568'];
+  wm.mergeCells('A1:H1');const tm=wm.getCell('A1');tm.value='SEGREGAÇÃO POR MODELO E COR';tm.font={bold:true,size:16,color:{argb:'FFFFFFFF'}};tm.fill=fill('1F3A5F');tm.alignment={horizontal:'center',vertical:'middle'};wm.getRow(1).height=30;
+  const sh=wm.getRow(2);sh.values=['Modelo e cor','Qtd de iscas','Pedidos'];sh.eachCell((x,k)=>{if(k>3)return;x.fill=fill('1F3A5F');x.font={bold:true,color:{argb:'FFFFFFFF'},size:12};x.border=borda;x.alignment={horizontal:'center'}});
+  nomes.forEach((n,k)=>{const r=wm.getRow(3+k);r.values=[n,gm[n].reduce((a,d)=>a+d.qtd,0),gm[n].length];
+    [1,2,3].forEach(c=>{const x=r.getCell(c);x.border=borda;x.font={bold:true,size:12,color:{argb:c===1?'FFFFFFFF':'FF1D2330'}};x.fill=fill(c===1?PAL[k%PAL.length]:'F3F5F8');x.alignment={horizontal:c===1?'left':'center'}})});
+  let rm=4+nomes.length;
+  nomes.forEach((n,k)=>{const l=gm[n];wm.mergeCells(rm,1,rm,8);const c=wm.getCell(rm,1);
+    c.value=n.toUpperCase()+'  —  '+l.reduce((a,d)=>a+d.qtd,0)+' iscas · '+l.length+' linha(s)';
+    c.font={bold:true,size:14,color:{argb:'FFFFFFFF'}};c.fill=fill(PAL[k%PAL.length]);c.alignment={vertical:'middle'};wm.getRow(rm).height=26;rm++;
+    const hr=wm.getRow(rm++);hr.values=['Data','Nº Pedido','Cliente','Quantidade','Operadora','Descrição','Tipo','Produção'];
+    hr.eachCell(x=>{x.fill=fill('E8EDF3');x.font={bold:true,size:12};x.border=borda;x.alignment={horizontal:'center',vertical:'middle'}});
+    l.forEach(d=>{const r=wm.getRow(rm++);r.values=[d.data,d.pedido,d.cliente,d.qtd,d.operadora,d.descricao,d.negocio,d.linha];
+      r.eachCell({includeEmpty:true},(x,j)=>{if(j>8)return;x.border=borda;x.font={size:11,bold:j===4};x.alignment={vertical:'middle',wrapText:j===3,horizontal:[4,5,6,7,8].includes(j)?'center':'left'}});
+      if(COR[d.linha])r.getCell(8).fill=fill(COR[d.linha])});
+    rm++;});
+  const wc=wb.addWorksheet('Quadro de Programação',{views:[{state:'frozen',xSplit:2,ySplit:3,showGridLines:false}]});
+  const LN=['Linha 1','Linha 2','Laboratório'];
+  const com=dados.filter(d=>d._a),agoraMs=Date.parse(agoraSP()+'Z'),hojeStr=agoraSP().slice(0,10);
+  const feri=new Set(D.feriados||[]),util=s=>{const w=new Date(s+'T00:00Z').getUTCDay();return w!==0&&w!==6&&!feri.has(s)};
+  const iso=ms=>new Date(ms).toISOString().slice(0,10);
+  let d0=com.length?iso(Math.min(Date.parse(hojeStr+'T00:00Z'),Math.min(...com.map(d=>d._a)))):hojeStr,d1=com.length?iso(Math.max(...com.map(d=>d._b))):hojeStr;
+  const dias=[];for(let x=Date.parse(d0+'T00:00Z');x<=Date.parse(d1+'T00:00Z');x+=864e5){const s=iso(x);if(util(s))dias.push(s)}
+  const H0=6,HD=14,C0=4,NB=()=>({style:'hair',color:{argb:'FFD5DBE3'}});
+  wc.columns=[{width:34},{width:7},{width:2}];
+  for(let k=0;k<dias.length*HD;k++)wc.getColumn(C0+k).width=3.6;
+  const T=wc.getCell(1,1);wc.mergeCells(1,1,1,2);T.value='QUADRO DE PROGRAMAÇÃO';T.font={bold:true,size:16,color:{argb:'FFFFFFFF'}};T.fill=fill('1F3A5F');T.alignment={vertical:'middle'};wc.getRow(1).height=28;
+  for(let k=0;k<dias.length*HD+1;k++)wc.getCell(1,3+k).fill=fill('1F3A5F');
+  wc.getCell(2,1).value='amarelo = em produção · cinza-escuro = programada · vermelho = atrasada · ▶ = em andamento';wc.getCell(2,1).font={size:10,italic:true,color:{argb:'FF5B6B7C'}};
+  const cab=(r,titulo,sub)=>{
+    const a=wc.getCell(r,1);a.value=titulo;a.font={bold:true,size:13,color:{argb:'FFFFFFFF'}};a.fill=fill('111111');a.alignment={vertical:'middle'};
+    const b=wc.getCell(r,2);b.value=sub;b.font={size:10,color:{argb:'FFFFFFFF'}};b.fill=fill('111111');b.alignment={horizontal:'right',vertical:'middle'};wc.getCell(r,3).fill=fill('111111');wc.getRow(r).height=30;
+    dias.forEach((s,i)=>{const c=C0+i*HD;wc.mergeCells(r,c,r,c+HD-1);const x=wc.getCell(r,c),dt=new Date(s+'T00:00Z');
+      x.value=dt.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',timeZone:'UTC'}).replace('.','').replace('.','');
+      const hoje=s===hojeStr;x.fill=fill(hoje?'1D4ED8':'111111');x.font={bold:true,size:11,color:{argb:'FFFFFFFF'}};x.alignment={horizontal:'center',vertical:'middle'};
+      for(let k=0;k<HD;k++){const y=wc.getCell(r,c+k);y.fill=fill(hoje?'1D4ED8':'111111');y.border={left:k===0?{style:'thin',color:{argb:'FF555555'}}:undefined}}})};
+  let rc=3;
+  const nomeCur=d=>(d.cliente||'').split(/ - | – /)[0].split(' ').slice(0,3).map(w=>w.length>2?w.charAt(0)+w.slice(1).toLowerCase():w.toLowerCase()).join(' ');
+  LN.forEach(n=>{const l=com.filter(d=>d.linha===n).sort((a,b)=>a._a-b._a);
+    cab(rc,n,l.length+' pedido(s)');rc++;
+    const porDia={};
+    l.forEach(d=>{
+      const em=d._a<=agoraMs&&d._b>agoraMs,atras=!em&&d._b<agoraMs,corBarra=em?'D4A017':(atras?'DC2626':'1F2937');
+      const pre=!d.pedido,r=rc++;wc.getRow(r).height=30;
+      const a=wc.getCell(r,1);a.value={richText:[{text:nomeCur(d)+(em?' ▶':'')+'\n',font:{bold:true,size:11,color:{argb:'FF111111'}}},{text:((d.pedido||'PRÉ').slice(0,4))+' · '+String(d.modelo||'').replace('Modelo ',''),font:{size:8,color:{argb:'FF555555'}}}]};
+      a.alignment={wrapText:true,vertical:'middle'};a.fill=fill(pre?'FFF1A8':'FFF6C9');a.border={bottom:{style:'thin',color:{argb:'FFE0D9A8'}}};
+      const q=wc.getCell(r,2);q.value=d.qtd;q.font={bold:true,size:13};q.alignment={horizontal:'right',vertical:'middle'};q.fill=fill(pre?'FFF1A8':'FFF6C9');q.border=a.border;
+      dias.forEach((s,i)=>{for(let k=0;k<HD;k++){const x=wc.getCell(r,C0+i*HD+k),t0=Date.parse(s+'T00:00Z')+(H0+k)*36e5;x.border={top:NB(),bottom:NB(),left:k===0?{style:'thin',color:{argb:'FFB8C0CC'}}:NB(),right:NB()};
+        if(d._a<t0+36e5&&d._b>t0)x.fill=fill(corBarra)}});
+      const sf=iso(d._b);porDia[sf]=(porDia[sf]||0)+d.qtd});
+    const r=rc++;wc.getRow(r).height=22;const a=wc.getCell(r,1);a.value='TOTAL';a.font={bold:true,size:12,color:{argb:'FFFFFFFF'}};a.fill=fill('111111');
+    const q=wc.getCell(r,2);q.value=l.reduce((s,d)=>s+d.qtd,0);q.font={bold:true,size:12,color:{argb:'FFFFFFFF'}};q.fill=fill('111111');q.alignment={horizontal:'right'};wc.getCell(r,3).fill=fill('111111');
+    dias.forEach((s,i)=>{const c=C0+i*HD;wc.mergeCells(r,c,r,c+HD-1);const x=wc.getCell(r,c);x.value=porDia[s]||null;x.font={bold:true,size:12,color:{argb:'FFFFFFFF'}};x.alignment={horizontal:'center'};for(let k=0;k<HD;k++)wc.getCell(r,c+k).fill=fill('111111')});
+    rc+=1});
+  const sem=dados.filter(d=>!d._a);
+  if(sem.length){cab(rc,'Sem linha ou sem data',sem.length+' pedido(s)');rc++;sem.forEach(d=>{const r=rc++;wc.getCell(r,1).value=(d.pedido||'PRÉ').slice(0,4)+' · '+(d.cliente||'');wc.getCell(r,2).value=d.qtd;wc.getCell(r,2).font={bold:true}})}
+  wc.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
+  const buf=await wb.xlsx.writeBuffer();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  a.download='producao_'+mesTxt+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+document.getElementById('xls').onclick=async()=>{if(!D)return;const bx=document.getElementById('xls'),tx=bx.textContent;bx.disabled=true;bx.textContent='⏳ Gerando Excel…';
+  try{await gerarExcelPedidos()}catch(e){alert('Não consegui gerar o Excel: '+e.message)}finally{bx.disabled=false;bx.textContent=tx}};
+document.getElementById('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;aba=b.dataset.a;try{localStorage.setItem('aba',aba)}catch(x){}render()};
+carregar();setInterval(carregar,2*60*1000);setInterval(status,60*1000);
+</script>
+</body>
+</html>
