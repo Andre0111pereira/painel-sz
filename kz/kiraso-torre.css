@@ -1,0 +1,72 @@
+/* ===== Tema KIRASO oficial: ajustes das telas da TORRE (acompanhar, conferir, cadastrar, bipar, desligar) ===== */
+body.kz-torre>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.kz-torre>header h1{flex:1 1 260px;margin:0}
+body.kz-torre>header button,body.kz-torre>header .sec{background:var(--kz-pill)!important;color:var(--kz-navy)!important;border:0!important;border-radius:14px!important;padding:8px 14px!important;font:500 14px var(--kz-fonte)!important}
+body.kz-torre>header button:hover{background:#e2e8f0!important}
+body.kz-torre>header a{background:var(--kz-navy);color:#fff!important;border-radius:14px;padding:8px 14px;font-size:14px}
+body.kz-torre>header a:hover{background:var(--kz-navy2)}
+body.kz-torre main{max-width:1280px;margin:20px auto!important;padding:0 24px!important}
+
+/* botoes */
+body.kz-torre main button{background:var(--kz-navy)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:500}
+body.kz-torre main button:hover:not(:disabled){background:var(--kz-navy2)!important}
+body.kz-torre main button.sec{background:#fff!important;color:var(--kz-navy)!important;border:1px solid var(--kz-linha2)!important}
+body.kz-torre main button.sec:hover:not(:disabled){background:var(--kz-pill)!important}
+
+/* campos */
+body.kz-torre input:not([type=checkbox]):not([type=radio]),body.kz-torre textarea,body.kz-torre select{background:#fff!important;color:var(--kz-txt)!important;border:1px solid var(--kz-linha2)!important;border-radius:12px!important;box-shadow:none}
+body.kz-torre input:focus,body.kz-torre textarea:focus,body.kz-torre select:focus{outline:none!important;border-color:var(--kz-navy)!important;box-shadow:0 0 0 3px rgba(30,58,95,.12)!important}
+body.kz-torre input::placeholder,body.kz-torre textarea::placeholder{color:var(--kz-mut2)!important}
+body.kz-torre label{color:var(--kz-mut)!important;font:600 13px var(--kz-fonte)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* abas = pilulas do Kiraso (Todos / Comandos / Sistema) */
+body.kz-torre .abas{gap:8px!important}
+body.kz-torre .aba{background:var(--kz-pill)!important;color:var(--kz-mut)!important;border:0!important;border-radius:9999px!important;box-shadow:none!important;font:500 14px var(--kz-fonte)!important;padding:8px 16px!important}
+body.kz-torre .aba.on{background:var(--kz-navy)!important;color:#fff!important}
+
+/* cartoes das campanhas */
+body.kz-torre .nome b,body.kz-torre .nums b{color:var(--kz-txt)!important}
+body.kz-torre .nome .camp{color:var(--kz-mut)!important}
+body.kz-torre .etapa{background:var(--kz-azulc)!important;color:#1e40af!important;border-radius:9999px!important}
+body.kz-torre .etapa.exp{background:var(--kz-amarc)!important;color:#92400e!important}
+body.kz-torre .hist,body.kz-torre .vazio,body.kz-torre .nome small,body.kz-torre .nums{color:var(--kz-mut)!important}
+body.kz-torre .trilho{background:var(--kz-pill)!important;border-radius:9999px}
+body.kz-torre .caiu{background:#60a5fa!important}body.kz-torre .okb{background:#22c55e!important}
+body.kz-torre .pct{color:var(--kz-txt)!important;font-family:var(--kz-tit)!important}
+body.kz-torre .pct.c100{color:var(--kz-ok)!important}body.kz-torre .pct.c0{color:var(--kz-erro)!important}
+body.kz-torre .det{border-top:1px solid var(--kz-linha)!important}
+
+/* tabelas */
+body.kz-torre table th{background:#F1F5F9!important;color:var(--kz-mut)!important;font:600 12px var(--kz-nav)!important;text-transform:uppercase;letter-spacing:.4px}
+body.kz-torre td{border-bottom:1px solid var(--kz-linha)!important;color:var(--kz-txt)}
+body.kz-torre .resumo div,body.kz-torre .contagem div{background:#fff!important;border:.8px solid var(--kz-linha)!important;border-radius:14px!important;color:var(--kz-txt)!important}
+body.kz-torre .resumo b,body.kz-torre .contagem b{font-family:var(--kz-tit)!important}
+
+/* etiquetas de status: fundo claro + texto forte, como os icones do Kiraso */
+body.kz-torre .tag{border:0!important;border-radius:9999px!important}
+body.kz-torre .tag.OK{background:var(--kz-verdec)!important;color:#166534!important}
+body.kz-torre .tag.PENDENTE,body.kz-torre .tag.SEMSINAL,body.kz-torre .tag.SEMBAT{background:var(--kz-amarc)!important;color:#92400e!important}
+body.kz-torre .tag.NE,body.kz-torre .tag.DUPLICADO,body.kz-torre .tag.BATERIA{background:var(--kz-vermc)!important;color:#991b1b!important}
+body.kz-torre a{color:var(--kz-navy)}
+body.kz-torre .msg,body.kz-torre .aviso{color:var(--kz-erro)}
+
+/* tela Bipar / Desligar (eram escuras por natureza) */
+body.kz-torre #campo{font-size:28px!important;padding:14px!important;border:2px solid var(--kz-linha2)!important;font-family:Consolas,monospace!important}
+body.kz-torre #painel{background:#fff;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important;color:var(--kz-txt)}
+body.kz-torre #painel.ok,body.kz-torre #painel.manter,body.kz-torre #painel.atencao,body.kz-torre #painel.erro{color:#fff}
+body.kz-torre .fraco{color:var(--kz-mut)!important}
+body.kz-torre .c-ok{color:var(--kz-ok)!important}body.kz-torre .c-manter{color:var(--kz-erro)!important}body.kz-torre .c-atencao{color:var(--kz-aviso)!important}body.kz-torre .c-erro{color:#7e22ce!important}
+body.kz-torre a.baixar{background:var(--kz-navy)!important;color:#fff!important;border-radius:12px!important}
+body.kz-torre input[type=date]{color-scheme:light}
+/* os atalhos do topo agora ficam no menu lateral */
+body.kz-torre.kz-menu>header a{display:none!important}
+/* Bipar / Desligar usavam variaveis escuras: troca as variaveis pelas claras do Kiraso */
+body.kz-torre{--fundo:#F8FAFC;--cx:#fff;--borda:rgba(148,163,184,.25);--texto:#1A202C;--fraco:#4A5568;--verde:#15803d;--amarelo:#b45309;--vermelho:#c53030}
+body.kz-torre .cx{background:#fff!important;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important;padding:20px!important}
+body.kz-torre .aviso{background:var(--kz-amarc)!important;border:1px solid #fcd34d!important;color:#92400e!important;border-radius:12px!important}
+body.kz-torre .cards .card{border-radius:14px!important}
+body.kz-torre .card.ativo{outline:2px solid var(--kz-navy)!important}
+body.kz-torre main button.perigo{background:#c53030!important}
+body.kz-torre .g-opcional,body.kz-torre .g-aguardando{color:#1d4ed8!important}
+body.kz-torre th,body.kz-torre td{border-bottom-color:var(--kz-linha)!important}
+@media (max-width:700px){body.kz-torre .abas{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px}body.kz-torre .aba{white-space:nowrap;flex:none;font-size:13px!important;padding:7px 12px!important}}

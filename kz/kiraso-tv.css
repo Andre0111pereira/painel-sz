@@ -1,0 +1,3 @@
+/* ===== Tema KIRASO oficial: telas de TV (monitores das linhas, geral, laboratorio, resultados, expedicao) ===== */
+/* janela amarela de Lembrete: botoes escuros sobre o amarelo (o conversor clareia o fundo deles) */
+html.kz-tv #lb-toast button{background:#1A202C!important;color:#FFD60A!important;border-color:#1A202C!important}

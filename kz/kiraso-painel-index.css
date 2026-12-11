@@ -1,0 +1,64 @@
+/* ===== Tema KIRASO oficial: ajustes da tela principal do PAINEL (index.html) =====
+   O tema escuro antigo (<style id="kiraso"> e "menuLatCss") continua no arquivo por baixo; aqui so troca as cores. */
+body.kz-painel{--bg:#F8FAFC;--card:#fff;--tx:#1A202C;--mut:#4A5568;--bd:rgba(148,163,184,.32);--ac:#1E3A5F}
+
+/* menu lateral do Painel (.tabs) no padrao Kiraso */
+body.kz-pg-index .tabs{background:var(--kz-navy)!important;border-right:0!important;box-shadow:none!important;width:240px!important;padding:0 10px 16px!important}
+body.kz-pg-index:not(.com):not(.pf){padding-left:256px!important}
+body.kz-pg-index.menuoff:not(.com):not(.pf){padding-left:10px!important}
+body.kz-pg-index .tabs .mtit{color:transparent!important;letter-spacing:0!important;margin:0 -10px 6px!important;padding:16px 16px 14px 62px!important;border-bottom:1px solid rgba(255,255,255,.08)!important;position:relative;font-size:0!important;min-height:66px}
+body.kz-pg-index .tabs .mtit::before{content:"SZ";position:absolute;left:16px;top:15px;width:36px;height:36px;border-radius:10px;background:#fff;color:var(--kz-navy);display:grid;place-items:center;font:800 14px var(--kz-tit)}
+body.kz-pg-index .tabs .mtit::after{content:"Painel de Produção";display:block;width:auto;height:auto;background:none;margin:0;font:600 16px/36px var(--kz-tit);color:#fff;border-radius:0}
+body.kz-pg-index .tabs .mtog{font:500 12px var(--kz-nav)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.15)!important;border-radius:10px!important}
+body.kz-pg-index .tabs .mtog:hover{color:#fff!important;background:rgba(255,255,255,.08)!important}
+body.kz-pg-index .tabs .mgrp,body.kz-pg-index .tabs .quebra{font:500 12px var(--kz-nav)!important;letter-spacing:.6px!important;text-transform:uppercase;color:rgba(255,255,255,.35)!important;border-top:0!important;margin:12px 2px 4px!important;padding:2px 10px 0!important}
+body.kz-pg-index .tabs button:not(.mtog),body.kz-pg-index .tabs a{font:400 14px var(--kz-nav)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(255,255,255,.6)!important;border:0!important;border-left:0!important;border-radius:10px!important;padding:8px 12px!important;background:transparent!important}
+body.kz-pg-index .tabs button:not(.mtog):hover,body.kz-pg-index .tabs a:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+body.kz-pg-index .tabs button.on{background:rgba(255,255,255,.15)!important;color:#fff!important;font-weight:500!important;box-shadow:inset 3px 0 0 var(--kz-laranja)!important}
+body.kz-pg-index #menuAbre{background:var(--kz-navy)!important;border:0!important;border-radius:12px!important;font:500 14px var(--kz-nav)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* barra de cima */
+body.kz-pg-index>header{margin:-10px -10px 14px!important;padding:12px 24px!important}
+body.kz-pg-index>header h1{margin-right:auto!important}
+
+/* botoes, campos, cartoes */
+body.kz-pg-index :not(.tabs)>button:not(.pri):not(.mtog):not([style*="background"]){background:#fff!important;color:var(--kz-navy)!important;border:1px solid var(--bd)!important}
+body.kz-pg-index :not(.tabs)>button:not(.pri):not(.mtog):not([style*="background"]):hover{background:var(--kz-pill)!important}
+body.kz-pg-index button.pri{background:var(--kz-navy)!important;border-color:var(--kz-navy)!important;color:#fff!important;border-radius:12px}
+body.kz-pg-index input,body.kz-pg-index select,body.kz-pg-index textarea{background:#fff!important;color:var(--kz-txt)!important;border-color:var(--bd)!important;border-radius:12px}
+body.kz-pg-index input[type=month],body.kz-pg-index input[type=date],body.kz-pg-index input[type=datetime-local]{color-scheme:light}
+body.kz-pg-index .wrap,body.kz-pg-index .gxsec{background:#fff!important;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important;box-shadow:none!important}
+body.kz-pg-index h1,body.kz-pg-index h2,body.kz-pg-index h3{font-family:var(--kz-tit)!important;letter-spacing:0!important}
+body.kz-pg-index th{background:#F1F5F9!important;color:var(--kz-mut)!important;font:600 12px var(--kz-nav)!important;letter-spacing:.4px!important;text-transform:uppercase}
+body.kz-pg-index table th,body.kz-pg-index table td{border-color:var(--kz-linha)!important}
+body.kz-pg-index dialog{background:#fff!important;color:var(--kz-txt)!important;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important;box-shadow:0 20px 60px rgba(15,23,42,.25)!important}
+body.kz-pg-index dialog button,body.kz-pg-index dialog select,body.kz-pg-index dialog input,body.kz-pg-index dialog textarea{background:#fff!important;border-color:var(--bd)!important;color:var(--kz-txt)!important}
+body.kz-pg-index dialog button.pri{background:var(--kz-navy)!important;color:#fff!important}
+body.kz-pg-index dialog table th{background:#F1F5F9!important;color:var(--kz-mut)!important}
+
+/* botoes com cor propria (verde do faturamento, calculo por modelo...): texto branco */
+body.kz-pg-index button[style*="background"]:not([style*="color"]){color:#fff!important}
+/* barra de avisos no rodape (Lembretes / Avisar setor) */
+body.kz-painel #bav{background:#fff!important;border-top:.8px solid var(--kz-linha)!important;box-shadow:0 -4px 14px rgba(15,23,42,.06)!important;color:var(--kz-txt)}
+body.kz-painel #bav #lb-btn,body.kz-painel #bav #pt-btn{border-radius:14px!important}
+
+/* Dashboard do mes (#dashv) era escuro por natureza */
+body.kz-painel #dashv{color:var(--kz-txt)!important}
+body.kz-painel #dashv .sub,body.kz-painel #dashv .kp small,body.kz-painel #dashv .kp span,body.kz-painel #dashv .sec h3 small,body.kz-painel #dashv .lg,body.kz-painel #dashv th{color:var(--kz-mut)!important}
+body.kz-painel #dashv .kp>div,body.kz-painel #dashv .sec{background:#fff!important;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important}
+body.kz-painel #dashv .kp b{font-family:var(--kz-tit)}
+body.kz-painel #dashv .kp .ok b{color:var(--kz-ok)!important}body.kz-painel #dashv .kp .al b{color:var(--kz-erro)!important}body.kz-painel #dashv .kp .am b{color:var(--kz-aviso)!important}
+body.kz-painel #dashv th,body.kz-painel #dashv td{border-bottom-color:var(--kz-linha)!important;background:transparent!important}
+body.kz-painel #dashv .hb .nm{color:var(--kz-mut)!important}
+body.kz-painel #dashv .hb .tr{background:var(--kz-pill)!important}
+body.kz-painel #dashv .aviso{color:var(--kz-aviso)!important}
+body.kz-painel #dashv button.rf{background:var(--kz-navy)!important;border-radius:12px!important}
+body.kz-painel #dashv svg text{fill:var(--kz-mut)}
+/* Quadro de programacao: cabecalho e total no azul-marinho do Kiraso */
+body.kz-painel #quadrov .qhead,body.kz-painel #quadrov .qhead .qlab{background:var(--kz-navy)!important}
+body.kz-painel #quadrov .qtot,body.kz-painel #quadrov .qtot .qlab{background:var(--kz-navy2)!important}
+body.kz-painel #quadrov .qwrap{border-radius:var(--kz-r)!important;border-color:var(--kz-linha)!important}
+body.kz-painel button[style*="background: rgb"],body.kz-painel button[style*="background:#"]:not([style*="background:#fff"]){color:#fff!important}
+body.kz-painel #dashv button.rf{color:#fff!important}
+/* celular: o menu aberto fica por cima (nao empurra a tela) */
+@media (max-width:900px){body.kz-pg-index:not(.com):not(.pf){padding-left:10px!important}body.kz-pg-index .tabs{box-shadow:8px 0 30px rgba(0,0,0,.25)!important}body.kz-pg-index.menuoff>header{padding-left:110px!important}}
