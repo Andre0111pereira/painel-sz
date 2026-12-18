@@ -1,0 +1,52 @@
+/* ===== Tema KIRASO oficial (kiraso.online, 08/12/2026): menu lateral azul-marinho, fundo claro, cartoes brancos =====
+   Arquivo UNICO usado pela Torre (porta 5000), pelo Painel (8765) e pela consulta publica. Mudou aqui, muda em tudo.
+   Os temas escuros antigos continuam nos arquivos como <style id="kiraso" media="not all"> (desligados), para voltar se precisar. */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+:root{--kz-navy:#1E3A5F;--kz-navy2:#172f4e;--kz-laranja:#FF6B35;--kz-bg:#F8FAFC;--kz-card:#fff;--kz-txt:#1A202C;--kz-mut:#4A5568;--kz-mut2:#718096;
+  --kz-linha:rgba(148,163,184,.2);--kz-linha2:rgba(148,163,184,.35);--kz-pill:#EDF2F7;--kz-azulc:#DBEAFE;--kz-verdec:#DCFCE7;--kz-amarc:#FEF3C7;--kz-vermc:#FEE2E2;
+  --kz-ok:#15803d;--kz-aviso:#b45309;--kz-erro:#c53030;--kz-r:18px;--kz-tit:'Outfit','Segoe UI',sans-serif;--kz-fonte:'Source Sans 3','Segoe UI',sans-serif;--kz-nav:'Inter','Segoe UI',sans-serif;--kz-menu:240px}
+html,body{background:var(--kz-bg)!important;color:var(--kz-txt)!important;font-family:var(--kz-fonte)!important}
+h1,h2,h3,h4{font-family:var(--kz-tit)!important;letter-spacing:0!important}
+
+/* ---- menu lateral ---- */
+#kz-side{position:fixed;left:0;top:0;bottom:0;width:var(--kz-menu);background:var(--kz-navy);display:flex;flex-direction:column;z-index:950;font-family:var(--kz-nav);transition:transform .18s}
+#kz-side .kz-logo{display:flex;align-items:center;gap:10px;padding:18px 16px 16px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+#kz-side .kz-logo i{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--kz-navy);font:800 14px var(--kz-tit);font-style:normal;flex:none}
+#kz-side .kz-logo b{display:block;color:#fff;font:600 16px var(--kz-tit)}
+#kz-side .kz-logo small{display:block;color:rgba(255,255,255,.6);font:12px var(--kz-nav)}
+#kz-side nav{display:block!important;flex:1;overflow-y:auto;padding:12px 10px!important;margin:0!important;gap:0!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+#kz-side .kz-sec{color:rgba(255,255,255,.35);font:500 12px var(--kz-nav);text-transform:uppercase;letter-spacing:.6px;padding:14px 12px 6px;margin:0}
+#kz-side a.kz-item{display:flex!important;width:auto!important;box-sizing:border-box;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:rgba(255,255,255,.6);font:400 14px var(--kz-nav);text-decoration:none;margin-bottom:2px;position:relative}
+#kz-side a.kz-item svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#kz-side a.kz-item:hover{background:rgba(255,255,255,.08);color:#fff}
+#kz-side a.kz-item.on{background:rgba(255,255,255,.15);color:#fff;font-weight:500}
+#kz-side a.kz-item.on svg{color:var(--kz-laranja)}
+#kz-side a.kz-item.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--kz-laranja)}
+#kz-side .kz-pe{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.6);font:12px var(--kz-nav);display:flex;align-items:center;gap:10px}
+#kz-side .kz-pe i{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;flex:none}
+#kz-side .kz-pe b{color:#fff;font-weight:600;display:block;font-size:14px}
+body.kz-menu{padding-left:var(--kz-menu)!important}
+#kz-abre{display:none;position:fixed;left:10px;top:12px;z-index:960;width:40px;height:40px;border-radius:12px;border:0;background:var(--kz-navy);color:#fff;font-size:20px;cursor:pointer;padding:0}
+#kz-fundo{display:none}
+@media (max-width:900px){
+  body.kz-menu{padding-left:0!important}
+  #kz-side{transform:translateX(-102%)}
+  body.kz-aberto #kz-side{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+  body.kz-aberto #kz-fundo{display:block;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:940}
+  #kz-abre{display:block}
+  body.kz-menu>header{padding-left:62px!important}
+}
+@media print{#kz-side,#kz-abre,#kz-rodape{display:none!important}body.kz-menu{padding-left:0!important}}
+
+/* ---- barra de cima, igual ao "Dashboard" do Kiraso ---- */
+body.kz>header{background:#fff!important;color:var(--kz-txt)!important;border-bottom:.8px solid var(--kz-linha)!important;box-shadow:none!important;padding:12px 24px!important;min-height:64px;position:sticky;top:0;z-index:800}
+body.kz>header h1{font:600 18px var(--kz-tit)!important;color:var(--kz-txt)!important;letter-spacing:0!important;text-transform:none!important}
+body.kz>header small,body.kz>header .st{color:var(--kz-mut)!important;opacity:1!important}
+body.kz>header a{color:var(--kz-navy)!important;opacity:1!important;font-weight:500;text-decoration:none}
+#kz-rodape{text-align:center;color:var(--kz-mut);font:13px var(--kz-fonte);padding:14px 16px;background:#fff;border-top:.8px solid var(--kz-linha);margin-top:24px}
+
+/* ---- pecas comuns ---- */
+body.kz button{font-family:var(--kz-fonte)}
+body.kz .card{background:var(--kz-card)!important;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important;box-shadow:none!important;color:var(--kz-txt)!important}
+body.kz input,body.kz textarea,body.kz select{font-family:var(--kz-fonte)}
+@media (max-width:900px){body.kz.kz-menu>header{padding-left:64px!important}}
