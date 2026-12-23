@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Monitor Laboratório</title>
+<!-- TV do Laboratório (22/12): mesmo visual das Linhas 1, 2 e 3. Lê AO VIVO o sistema de devoluções (só leitura), com o login já feito
+     em /devolucoes-sz/ neste navegador (mesmo endereço andre0111pereira.github.io). Sem login, não aparece nenhum dado. -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1220}
+#mon{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0b1220;color:#fff;font-family:Segoe UI,Arial,sans-serif;display:flex;flex-direction:column;padding:18px 26px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none}.ln{font-size:54px;font-weight:900;letter-spacing:2px;white-space:nowrap}.clk{font-size:54px;font-weight:800;font-variant-numeric:tabular-nums}.dt{font-size:22px;color:#9fb3d1;text-align:right}.dt b{font-size:32px}
+.cur{flex:none;margin-top:10px;height:420px;border-radius:22px;padding:20px 30px;border:6px solid #2da44e;background:#10261a;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:center}.cur>div{min-width:0}
+.cur.alerta{border-color:#e3b341;background:#2b2308}.cur.vazio{border-color:#334155;background:#0f172a}
+.lb{font-size:24px;color:#9fb3d1;font-weight:700;letter-spacing:2px}.pedl{font-size:58px;font-weight:900;line-height:1.05;color:#79c0ff;letter-spacing:1px;margin-top:2px}
+.cli{font-size:58px;height:126px;display:flex;align-items:center;font-weight:900;line-height:1.06;margin:4px 0;overflow:hidden}.md{font-size:30px;font-weight:700;color:#dbe7ff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.info{font-size:28px;margin-top:8px;color:#c9d1d9}.info b{color:#fff}
+.bar{position:relative;height:36px;border-radius:18px;background:#243248;overflow:hidden;margin-top:12px}.bar>i{position:absolute;left:0;top:0;height:100%;background:#2da44e}.cur.alerta .bar>i{background:#e3b341}.bar>span{position:absolute;inset:0;line-height:36px;text-align:center;font-size:22px;font-weight:800;text-shadow:0 1px 3px #000}
+.tmp{text-align:center}.dois{display:flex;justify-content:center;gap:50px}.cnt{font-size:150px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;color:#56d364}.cnt.p{color:#ffd866}.sub{font-size:28px;color:#c9d1d9;margin-top:4px}
+.et{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px}.et div{background:#121c2e;border:3px solid #243248;border-top:7px solid var(--c);border-radius:16px;padding:8px 10px;text-align:center}.et span{display:block;font-size:22px;font-weight:800;color:#9fb3d1;white-space:nowrap}.et b{font-size:56px;line-height:1.05;font-variant-numeric:tabular-nums}.et small{display:block;font-size:22px;color:#c9d1d9}
+.prox{margin-top:12px;flex:1;min-height:0;overflow:hidden}.prox h2{font-size:28px;color:#9fb3d1;letter-spacing:2px;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:32px;table-layout:fixed}th{font-size:20px;color:#9fb3d1;text-align:left;padding:3px 10px;border-bottom:2px solid #243248}td{padding:4px 10px;border-bottom:1px solid #1d2a40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n{text-align:right;font-weight:800}th.n{font-weight:700}tr.nx td{background:#13233f;font-weight:800}
+.c1{width:56px}.c3{width:330px}.c4{width:110px}.c5{width:270px}.c6{width:190px}.vel{color:#ff7b72;font-weight:800}
+.foot{flex:none;display:flex;justify-content:space-between;gap:4px 18px;flex-wrap:wrap;font-size:20px;color:#9fb3d1;margin-top:8px}.foot b{color:#fff}.ruim{color:#ff7b72!important}.boa{color:#56d364!important}
+#mon.pe{width:900px;height:1528px;padding:16px}#mon.pe .ln{font-size:46px}#mon.pe .clk{font-size:46px}#mon.pe .cur{height:690px;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 22px;align-content:start}#mon.pe .cli{font-size:66px;height:146px}#mon.pe .et{grid-template-columns:repeat(3,1fr);gap:10px}#mon.pe .c3,#mon.pe .c5{width:0;display:none}#mon.pe .c4{width:90px}#mon.pe .c6{width:165px}#mon.pe .foot{font-size:20px}
+#log{position:fixed;inset:0;z-index:9;background:#0b1220;display:none;flex-direction:column}#log p{margin:0;padding:12px 16px;color:#ffd866;font:700 20px Segoe UI,Arial,sans-serif;text-align:center}#log iframe{flex:1;border:0;width:100%;background:#fff}
+#log.oculto{display:flex;left:-3000px;right:auto;width:800px;height:600px;bottom:auto}
+</style></head><body>
+<div id="mon"></div>
+<div id="log"><p>🔒 Entre uma vez com o login do sistema de devoluções. Depois a tela do Laboratório abre sozinha.</p></div>
+<script>
+const API='https://qibinzvinhnmixwhzloj.supabase.co/rest/v1/',PUB='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpYmluenZpbmhubWl4d2h6bG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjMwNDMsImV4cCI6MjExMTczOTA0M30.p3bnLUU-ZXiw0QrZJOScXfvJ5fn7ch89DTmNApKxEfk',APP='/devolucoes-sz/',CH='sb-qibinzvinhnmixwhzloj-auth-token';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Number(n||0).toLocaleString('pt-BR');
+const pl=(n,s,p)=>nf(n)+' '+(n===1?s:p),pcs=n=>pl(n,'peça','peças'),soma=a=>a.reduce((s,x)=>s+x.n,0);
+/* dentro do Painel (aba Laboratório, ?ponte=1): não desenha a TV; entrega a lista para o Painel montar a folha.
+   Só entrega para o Painel da rede da fábrica (localhost ou IP interno, porta 8765); em qualquer outro site não manda nada. */
+const PONTE=/[?&]ponte=1/.test(location.search)&&parent!==window,PAI=(()=>{try{const o=(location.ancestorOrigins&&location.ancestorOrigins[0])||new URL(document.referrer).origin;return /^http:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|192\.168\.\d+\.\d+):8765$/.test(o)?o:''}catch(e){return ''}})();
+const manda=o=>{if(PONTE&&PAI)parent.postMessage({lab:1,...o},PAI)};
+let Q=null,LIDO=0,ERRO='',GIRO=0,OCUP=false;
+/* ---------- login: é o do próprio sistema de devoluções; esta tela não pede nem guarda senha ---------- */
+function sessao(){try{return JSON.parse(localStorage.getItem(CH))}catch(e){return null}}
+function app(modo){ // 'login' mostra o sistema para a pessoa entrar; 'renova' abre escondido só para ele renovar o acesso; '' fecha
+  const l=$('log');let f=l.querySelector('iframe');l.className=modo==='renova'?'oculto':'';l.style.display=modo==='login'?'flex':'';
+  if(!modo){if(f)f.remove();return}
+  if(!f){f=document.createElement('iframe');f.src=APP;f.title='Sistema de devoluções';l.append(f)}}
+function acesso(){const s=sessao();if(!s||!s.access_token){Q=null;$('mon').innerHTML='';app('login');manda({login:true});return null}
+  const falta=(s.expires_at||0)-Date.now()/1000;app(falta<80?'renova':'');return falta>5?s.access_token:null}
+/* ---------- leitura (só GET) ---------- */
+async function le(t,q,tok){const out=[];for(let i=0;;i+=1000){const r=await fetch(API+t+'?'+q+'&order=id&limit=1000&offset='+i,{cache:'no-store',headers:{apikey:PUB,Authorization:'Bearer '+tok}});
+  if(!r.ok)throw new Error('sistema respondeu '+r.status);const j=await r.json();out.push(...j);if(j.length<1000)return out}}
+const dia=(d,n=0)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+async function carrega(){if(OCUP)return;const tok=acesso();if(!tok)return;OCUP=true;
+  try{const h=new Date(),hoje=dia(h),seg=dia(h,-((h.getDay()+6)%7)),mes=new Date(h.getFullYear(),h.getMonth(),1),ini=new Date(Math.min(seg,mes));
+    const [ped,che,ana,lot,avu]=await Promise.all([
+      le('pedidos','select=id,numero,tipo,cliente,status,qtd_esperada,qtd_recebida,criado_em,recebido_em,analise_iniciada_em,concluido_em,tratativa_em&status=neq.Finalizado',tok),
+      le('chegadas','select=pedido_id,lote_sc_id,criado_em&status=eq.'+encodeURIComponent('Aguardando retirada'),tok),
+      le('pecas','select=status,analisado_em&status=in.(Boa,Ruim)&analisado_em=gte.'+ini.toISOString(),tok),
+      le('lotes_sc','select=id,numero,cliente,status,recebimento_via,criado_em,destino&status=neq.Cancelado',tok),
+      le('pecas','select=lote_sc_id,modelo,status&pedido_id=is.null&status=eq.Recebida',tok)]);
+    const ab=ped.filter(p=>['Pendente de chegada','Recebido parcial','Recebido','Em análise'].includes(p.status)),pec=[];
+    for(let i=0;i<ped.length;i+=80)pec.push(...await le('pecas','select=pedido_id,modelo,status,analisado_em,analise_rascunho&pedido_id=in.('+ped.slice(i,i+80).map(p=>p.id).join(',')+')',tok));
+    const c=d=>{const a=ana.filter(x=>new Date(x.analisado_em)>=d),b=a.filter(x=>x.status==='Boa').length;return {t:a.length,b,r:a.length-b}};
+    const E=etapas(ab,pec,che);
+    for(const [k,st] of [['suporte','Análise concluída'],['destino','Aguardando destinação']])E[k]=ped.filter(p=>p.status===st).map(p=>{const a=pec.filter(x=>x.pedido_id===p.id);return {p,pecas:a,n:a.length,total:a.length,desde:p.tratativa_em||p.concluido_em,feitas:a.filter(x=>x.status==='Boa'||x.status==='Ruim').length}}).sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
+    /* chegou sem pedido aberto (SC-...) e ainda não foi analisado: também é fila do Laboratório. As caixas da triagem interna (TRI-...) ficam à parte */
+    E.definir=[];E.caixas=[];
+    for(const l of lot){const a=avu.filter(x=>x.lote_sc_id===l.id);if(!a.length)continue;const ch=che.filter(x=>x.lote_sc_id===l.id).map(x=>x.criado_em).sort(),tri=l.recebimento_via==='Triagem em lotes';
+      E[tri?'caixas':l.status==='Aguardando Suporte'?'definir':ch.length?'recebimento':'fila'].push({p:{id:l.id,numero:l.numero,cliente:l.cliente||(tri?'Triagem interna':'Cliente não identificado'),tipo:'SC',recebido_em:l.criado_em},pecas:a,n:a.length,total:a.length,feitas:0,desde:l.criado_em,obs:l.destino||''})}
+    for(const k in E)E[k].sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));
+    Q={e:E,h:c(hoje),s:c(seg),m:c(mes),sup:lot.filter(l=>l.status==='Aguardando Suporte').length+ped.filter(p=>p.status==='Análise concluída').length,des:ped.filter(p=>p.status==='Aguardando destinação').length};
+    LIDO=Date.now();ERRO=''}catch(e){ERRO=e.message||'sem conexão'}finally{OCUP=false}pinta()}
+/* mesma regra do "Quadro do setor" do sistema de devoluções */
+const ET=[['caminho','🚚','Em trânsito','#0e7490'],['recebimento','📦','No recebimento','#64748b'],['fila','⏳','Na fila','#e3b341'],['triagem','🔍','Triagem','#388bfd'],['tecnica','🔧','Análise técnica','#a371f7'],['laudo','📄','Falta o laudo','#2da44e']];
+function etapas(peds,pecs,che){const E=Object.fromEntries(ET.map(e=>[e[0],[]])),feita=x=>x.status==='Boa'||x.status==='Ruim',tec=x=>x.status==='Recebida'&&!!(x.analise_rascunho&&x.analise_rascunho.tecnico);
+  for(const p of peds){const s=pecs.filter(x=>x.pedido_id===p.id),add=(e,a,total,desde,feitas)=>E[e].push({p,pecas:a,n:a.length,total,desde,feitas:feitas||0});
+    if(p.status==='Pendente de chegada'){add('caminho',s,s.length,p.criado_em);continue}
+    if(p.status!=='Em análise'&&!p.qtd_recebida)continue;
+    const o=s.filter(x=>x.status!=='Esperada'),l=o.filter(feita),ch=che.filter(x=>x.pedido_id===p.id).map(x=>x.criado_em).sort();
+    if(p.status!=='Em análise'&&ch.length){add('recebimento',o,s.length,ch[0]);continue}
+    const c=o.filter(tec),d=o.filter(x=>x.status==='Recebida'&&!tec(x));
+    if(p.status!=='Em análise'&&!l.length&&!c.length&&!d.some(x=>x.analise_rascunho)){add('fila',o,s.length,p.recebido_em);continue}
+    if(d.length)add('triagem',d,o.length,p.analise_iniciada_em||p.recebido_em,l.length);
+    if(c.length)add('tecnica',c,o.length,c.map(x=>x.analise_rascunho.tecnico.enviado_em).sort()[0],l.length);
+    if(!d.length&&!c.length&&o.length)add('laudo',l,o.length,l.map(x=>x.analisado_em).filter(Boolean).sort().pop(),l.length)}
+  for(const k in E)E[k].sort((a,b)=>String(a.desde||'').localeCompare(String(b.desde||'')));return E}
+/* ---------- tela ---------- */
+const dias=t=>t?Math.max(0,Math.floor((Date.now()-new Date(t))/864e5)):0,ha=t=>{const d=dias(t);return !t?'—':d?'há '+pl(d,'dia','dias'):'hoje'},dm=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
+const mods=a=>{const o={};a.forEach(x=>{const m=x.modelo||'Sem modelo';o[m]=(o[m]||0)+1});const v=Object.entries(o).sort((x,y)=>y[1]-x[1]);return v.length===1?v[0][0]:v.map(x=>x[1]+'× '+x[0]).join(' · ')};
+const TIPO={AST:'Assistência',DEV:'Devolução',SC:'Sem pedido'},ped=p=>esc(p.numero);
+function pinta(){const m=$('mon');if(PONTE){if(Q)manda({lido:LIDO,erro:ERRO,h:Q.h,s:Q.s,m:Q.m,itens:Object.entries(Q.e).flatMap(([et,l])=>l.map(x=>({et,id:x.p.id,numero:x.p.numero,tipo:TIPO[x.p.tipo]||x.p.tipo||'',cliente:x.p.cliente||'',modelo:mods(x.pecas),n:x.n,total:x.total,feitas:x.feitas,obs:x.obs||'',chegou:x.p.recebido_em,desde:x.desde})))});else if(ERRO&&sessao())manda({erro:ERRO});return}
+  if(!Q){if(ERRO&&sessao())m.innerHTML=`<div class="top"><div class="ln">LABORATÓRIO</div></div><div class="cur alerta"><div><div class="cli">Sem conexão com o sistema de devoluções</div><div class="info">${esc(ERRO)} · tentando de novo sozinho</div></div></div>`;return}
+  const E=Q.e,trat=[...E.triagem.map(x=>['triagem',x]),...E.tecnica.map(x=>['tecnica',x]),...E.laudo.map(x=>['laudo',x])],camp=new Set(trat.map(t=>t[1].p.id)).size,pt=trat.reduce((s,t)=>s+t[1].n,0);
+  let cur;if(!trat.length)cur=`<div class="cur vazio"><div><div class="lb">🔬 EM ANÁLISE</div><div class="cli">Nenhuma campanha em análise agora</div></div>`;
+  else{const [et,x]=trat[GIRO%trat.length],D=ET.find(e=>e[0]===et),pc=x.total?Math.round(x.feitas*100/x.total):0,at=dias(x.desde)>=3,
+    oq=et==='triagem'?`<b>${nf(x.n)}</b> para verificar`:et==='tecnica'?`<b>${nf(x.n)}</b> com o técnico`:'<b>Tudo analisado</b>, falta a validação do laudo';
+    cur=`<div class="cur${at?' alerta':''}"><div><div class="lb">🔬 EM ANÁLISE AGORA${trat.length>1?` · ${GIRO%trat.length+1} de ${trat.length}`:''}</div><div class="pedl">${ped(x.p)}</div><div class="cli"><span>${esc(x.p.cliente)}</span></div><div class="md">${D[1]} <span style="color:#ffd866">${D[2]}</span>${TIPO[x.p.tipo]?' · '+TIPO[x.p.tipo]:''} · ${esc(mods(x.pecas))}</div><div class="info">${oq} · nesta etapa ${dias(x.desde)?'':'desde '}<b${at?' class="ruim"':''}>${ha(x.desde)}</b></div><div class="bar"><i style="width:${pc}%"></i><span>${nf(x.feitas)} de ${pcs(x.total)} ${x.total===1?'analisada':'analisadas'}</span></div></div>`}
+  cur+=`<div class="tmp"><div class="lb">O LABORATÓRIO ESTÁ ANALISANDO</div><div class="dois"><div><div class="cnt">${nf(camp)}</div><div class="sub">${camp===1?'campanha':'campanhas'}</div></div><div><div class="cnt p">${nf(pt)}</div><div class="sub">${pt===1?'peça':'peças'}</div></div></div></div></div>`;
+  const fila=[...E.fila.map(x=>['⏳ Na fila',x]),...E.recebimento.map(x=>['📦 No recebimento',x]),...E.definir.map(x=>['🎧 Suporte definir',x])],pf=fila.reduce((s,f)=>s+f[1].n,0),pe=m.classList.contains('pe'),MX=pe?6:5,PG=Math.max(1,Math.ceil(fila.length/MX)),pg=GIRO%PG;
+  m.innerHTML=`<div class="top"><div class="ln">LABORATÓRIO</div><div class="clk" id="clk"></div><div class="dt">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}<br>Analisadas hoje: <b class="boa">${nf(Q.h.t)}</b></div></div>${cur}
+  <div class="et">${ET.map(e=>`<div style="--c:${e[3]}"><span>${e[1]} ${e[2]}</span><b>${nf(E[e[0]].length)}</b><small>${pcs(soma(E[e[0]]))}</small></div>`).join('')}</div>
+  <div class="prox"><h2>PRÓXIMAS CAMPANHAS (${fila.length}) · ${pcs(pf).toUpperCase()}${PG>1?` · página ${pg+1} de ${PG}`:''}</h2><table><thead><tr><th class="c1">#</th><th>Cliente</th><th class="c3">Modelo</th><th class="c4 n">Peças</th><th class="c5">Onde está</th><th class="c6">Esperando</th></tr></thead><tbody>${fila.slice(pg*MX,pg*MX+MX).map(([o,x],i)=>`<tr class="${i||pg?'':'nx'}"><td class="c1">${pg*MX+i+1}</td><td><b style="color:#ffd866">${esc(String(x.p.numero).replace(/-\d{4}-0*/,' '))}</b> · ${esc(x.p.cliente)}</td><td class="c3">${esc(mods(x.pecas))}</td><td class="c4 n">${nf(x.n)}</td><td class="c5">${o}</td><td class="c6${dias(x.desde)>=3?' vel':''}">${ha(x.desde)}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:#9fb3d1">Nenhuma campanha esperando</td></tr>'}</tbody></table></div>
+  <div class="foot"><span>${[['Hoje',Q.h],['Semana',Q.s],['Mês',Q.m]].map(([n,v])=>`${n}: <b>${nf(v.t)}</b> (<b class="boa">${nf(v.b)}</b> boas · <b class="ruim">${nf(v.r)}</b> com defeito)`).join(' &nbsp;|&nbsp; ')}</span><span>Com o Suporte: <b>${nf(Q.sup)}</b> · Destinação final: <b>${nf(Q.des)}</b> · Triagem interna: <b>${nf(soma(E.caixas))}</b> pç</span><span${ERRO||Date.now()-LIDO>18e4?' class="ruim">⚠ sem atualizar desde ':'>atualizado '}${new Date(LIDO).toLocaleTimeString('pt-BR').slice(0,5)}</span></div>`;tic()}
+function tic(){const c=$('clk');if(c)c.textContent=new Date().toLocaleTimeString('pt-BR')}
+function ajusta(){const pe=innerWidth<innerHeight,m=$('mon');m.classList.toggle('pe',pe);m.style.transform='scale('+(pe?Math.min(innerWidth/900,innerHeight/1528):Math.min(innerWidth/1920,innerHeight/1080))+')';pinta()}
+ajusta();addEventListener('resize',ajusta);carrega();setInterval(carrega,30000);setInterval(tic,1000);setInterval(()=>{GIRO++;pinta()},12000);
+addEventListener('storage',e=>{if(e.key===CH)carrega()});setInterval(()=>{if(!Q&&sessao())carrega()},3000);
+/* tela nova publicada: recarrega sozinha */
+let V=null;setInterval(async()=>{try{const r=await fetch(location.pathname,{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(V===null)V=t;else if(t!==V&&t.length>5000)location.reload()}catch(e){}},300000);
+</script></body></html>
