@@ -1,0 +1,18 @@
+/* ===== Tema KIRASO oficial: consulta publica (GitHub Pages) ===== */
+body.kz-consulta{--bg:#F8FAFC;--card:#fff;--tx:#1A202C;--mut:#4A5568;--ln:rgba(148,163,184,.28);--hd:#fff;--acc:#1E3A5F;--zebra:#F8FAFC}
+body.kz-consulta>header{color:var(--kz-txt)!important}
+body.kz-consulta>header .st,body.kz-consulta>header .mon{color:var(--kz-mut)!important}
+body.kz-consulta>header .st.velho{color:var(--kz-erro)!important}
+body.kz-consulta>header .mon a{background:var(--kz-pill)!important;color:var(--kz-navy)!important;border-radius:14px!important;font-weight:500!important}
+body.kz-consulta>header .mon a:hover{background:#e2e8f0!important}
+body.kz-consulta>header .xls{background:var(--kz-navy)!important;border-radius:14px!important;font-weight:500!important;padding:8px 14px!important}
+/* abas: no computador ficam no menu lateral; no celular viram pilulas */
+body.kz-consulta nav#abas{padding:16px 24px 0!important;gap:8px!important}
+body.kz-consulta nav#abas button{border:0!important;border-radius:9999px!important;background:var(--kz-pill)!important;color:var(--kz-mut)!important;font:500 14px var(--kz-fonte)!important;padding:8px 16px!important}
+body.kz-consulta nav#abas button.on{background:var(--kz-navy)!important;color:#fff!important}
+@media (min-width:901px){body.kz-consulta.kz-menu nav#abas{display:none!important}body.kz-consulta.kz-menu main{margin-top:20px!important}}
+body.kz-consulta main{margin:12px 24px 24px!important;border:.8px solid var(--kz-linha)!important;border-radius:var(--kz-r)!important;padding:20px!important}
+body.kz-consulta .barra input{background:#fff!important;border-radius:12px!important;border-color:var(--kz-linha2)!important}
+body.kz-consulta th{color:var(--kz-mut)!important;font-family:var(--kz-nav)!important;font-weight:600}
+body.kz-consulta h2,body.kz-consulta h3{font-family:var(--kz-tit)!important}
+@media (max-width:600px){body.kz-consulta main{margin:10px 8px 18px!important;padding:12px!important}body.kz-consulta nav#abas{padding:12px 8px 0!important}}
